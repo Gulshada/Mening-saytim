@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TalabaJoy — Elektron ariza tizimi</title>
+<style>
+:root{--blue:#2563eb;--blue2:#1d4ed8;--navy:#14213d;--bg:#f3f6fb;--card:#fff;--text:#182235;--muted:#718096;--line:#e5eaf2;--green:#15966a;--amber:#d58a17;--red:#dc5353;--shadow:0 12px 35px rgba(25,48,85,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:255px 1fr}
+.sidebar{background:linear-gradient(180deg,#14213d,#1d3156);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:28px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:11px;padding:0 9px}.brand-icon{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#60a5fa,#2563eb);display:grid;place-items:center;font-size:22px;box-shadow:0 7px 18px #2563eb55}.brand strong{font-size:18px;letter-spacing:.2px}.brand small{display:block;color:#aab8d0;font-size:10px;margin-top:3px}
+.nav-label{font-size:10px;letter-spacing:1.4px;color:#8495b2;padding:0 12px;margin-bottom:7px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#c3cee0;text-align:left;padding:12px;border-radius:10px;display:flex;align-items:center;gap:12px;font-size:13px;transition:.2s}.nav button:hover,.nav button.active{background:#ffffff18;color:white}.nav button.active{box-shadow:inset 3px 0 #60a5fa}.nav .ico{width:20px;text-align:center;font-size:17px}.side-bottom{margin-top:auto;border-top:1px solid #ffffff20;padding:17px 9px 0;color:#aab8d0;font-size:11px;line-height:1.6}
+.main{min-width:0}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:10}.top-left{display:flex;align-items:center;gap:13px}.hamb{display:none;border:0;background:#eff4ff;border-radius:9px;padding:9px}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--text)}.top-right{display:flex;align-items:center;gap:13px}.today{font-size:12px;color:var(--muted)}.avatar{width:36px;height:36px;border-radius:50%;background:#e6efff;color:#2457b9;display:grid;place-items:center;font-weight:800;font-size:12px}
+.content{max-width:1450px;margin:auto;padding:27px 30px 45px}.welcome{border-radius:18px;background:linear-gradient(115deg,#1e4e9c,#267bd3 65%,#51a4e8);color:white;padding:27px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:0 12px 28px #2563eb25;overflow:hidden;position:relative}.welcome:after{content:"";position:absolute;width:250px;height:250px;border:35px solid #ffffff12;border-radius:50%;right:7%;top:-125px}.welcome h1{font-size:25px;margin:0 0 8px}.welcome p{margin:0;color:#dbeafe;font-size:13px;line-height:1.6;max-width:620px}.welcome .bigicon{font-size:65px;z-index:1;opacity:.95}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:20px 0 25px}.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:13px}.stat-ico{width:43px;height:43px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:#eaf1ff}.stat:nth-child(2) .stat-ico{background:#fff4df}.stat:nth-child(3) .stat-ico{background:#e6f7ef}.stat:nth-child(4) .stat-ico{background:#ffeded}.stat strong{display:block;font-size:23px;line-height:1.2}.stat span{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:21px}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:17px}.panel-head h2{font-size:17px;margin:0 0 5px}.panel-head p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}.tag{font-size:10px;border-radius:30px;padding:6px 9px;background:#edf4ff;color:#3164b7;white-space:nowrap}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:700;color:#45546b}.field label em{color:var(--red);font-style:normal}.field input,.field select,.field textarea{width:100%;border:1px solid #dfe6f0;border-radius:9px;padding:11px 12px;color:var(--text);background:#fff;outline:none;font-size:12px;transition:.2s}.field input:focus,.field select:focus,.field textarea:focus{border-color:#6a9df4;box-shadow:0 0 0 3px #2563eb14}.field textarea{min-height:72px;resize:vertical}.help{font-size:10px;color:#91a0b4}
+.btn{border:0;border-radius:9px;padding:11px 15px;background:var(--blue);color:white;font-weight:700;font-size:12px;transition:.2s}.btn:hover{background:var(--blue2);transform:translateY(-1px)}.btn.light{background:#edf3ff;color:#2458b8}.btn.light:hover{background:#dfeaff}.btn.green{background:var(--green)}.btn.red{background:#fff0f0;color:#c34141}.btn.small{padding:7px 10px;font-size:10px}.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.list-panel{margin-top:19px}.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:14px 0}.search{flex:1;min-width:190px;position:relative}.search input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px 10px 35px;font-size:12px;outline:none}.search span{position:absolute;left:12px;top:9px;color:#91a0b4}.toolbar select{border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px;font-size:11px;color:#536178}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:760px}th{text-align:left;background:#f7f9fc;color:#718096;font-size:10px;font-weight:700;padding:12px 11px;white-space:nowrap}td{padding:12px 11px;border-bottom:1px solid #edf0f5;font-size:11px;color:#46546a}tbody tr:hover{background:#fafcff}.student{font-weight:700;color:#25344d}.subtext{display:block;color:#9aa6b7;font-size:10px;margin-top:4px}.status{display:inline-block;border-radius:30px;padding:6px 9px;font-size:9px;font-weight:700;white-space:nowrap}.s-pending{background:#fff4dd;color:#a76b09}.s-review{background:#eaf2ff;color:#2e63bb}.s-approved{background:#e4f7ed;color:#138357}.s-rejected{background:#ffebeb;color:#c34545}.actions{display:flex;gap:5px}.iconbtn{border:1px solid var(--line);background:white;border-radius:7px;padding:6px 8px;font-size:11px}.iconbtn:hover{background:#edf3ff}.empty{text-align:center;padding:30px;color:#93a0b2;font-size:12px}
+.page{display:none}.page.active{display:block}.page-title{margin:0 0 18px}.page-title h1{font-size:23px;margin:0 0 5px}.page-title p{font-size:12px;color:var(--muted);margin:0}
+.info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.info-card{padding:20px;border:1px solid var(--line);background:#fff;border-radius:13px}.info-card h3{font-size:13px;margin:8px 0}.info-card p{font-size:11px;color:var(--muted);line-height:1.6;margin:0}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 0;border-bottom:1px solid var(--line);font-size:12px}.settings-row:last-child{border:0}.settings-row span{color:var(--muted);font-size:11px}
+.overlay{display:none;position:fixed;inset:0;background:#101a2c77;z-index:40;align-items:center;justify-content:center;padding:15px}.overlay.show{display:flex}.modal{background:white;border-radius:15px;padding:22px;width:min(520px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 70px #0003}.modal h3{margin:0 0 16px}.modal .close{float:right;border:0;background:#f1f4f8;border-radius:8px;padding:6px 9px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:60;background:#172b4d;color:#fff;border-radius:10px;padding:12px 18px;font-size:12px;box-shadow:0 8px 30px #0002;display:none;max-width:90%;text-align:center}
+footer{padding:18px 30px;color:#9aa6b7;font-size:10px;text-align:center}
+@media(max-width:1050px){.app{grid-template-columns:220px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media(max-width:700px){.app{display:block}.sidebar{position:fixed;z-index:30;left:-270px;top:0;width:255px;transition:.25s;box-shadow:10px 0 30px #0002}.sidebar.open{left:0}.hamb{display:block}.topbar{height:62px;padding:0 15px}.content{padding:17px 14px 30px}.welcome{padding:22px 19px}.welcome h1{font-size:21px}.welcome .bigicon{font-size:42px}.stats{gap:9px}.stat{padding:12px;gap:9px}.stat-ico{width:36px;height:36px;font-size:17px}.stat strong{font-size:20px}.panel{padding:16px}.info-cards{grid-template-columns:1fr}.today{display:none}}
+@media(max-width:440px){.stats{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.welcome .bigicon{display:none}.panel-head{flex-direction:column}.crumb{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brand-icon">🏠</div><div><strong>TalabaJoy</strong><small>ELEKTRON YOTOQXONA</small></div></div>
+ <div><div class="nav-label">ASOSIY MENYU</div><div class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span> Bosh sahifa</button>
+  <button data-page="applications"><span class="ico">📋</span> Arizalar ro‘yxati</button>
+  <button data-page="newapp"><span class="ico">✚</span> Yangi ariza</button>
+  <button data-page="students"><span class="ico">🎓</span> Talabalar</button>
+ </div></div>
+ <div><div class="nav-label">TIZIM</div><div class="nav">
+  <button data-page="guide"><span class="ico">ⓘ</span> Yo‘riqnoma</button>
+  <button data-page="settings"><span class="ico">⚙</span> Sozlamalar</button>
+ </div></div>
+ <div class="side-bottom">© 2026 TalabaJoy<br>Talabalar turar joyi ariza tizimi</div>
+</aside>
+<div class="main">
+ <header class="topbar"><div class="top-left"><button class="hamb" id="hamb">☰</button><div class="crumb">TalabaJoy　/　<b id="crumb">Bosh sahifa</b></div></div><div class="top-right"><span class="today" id="today"></span><div class="avatar">AD</div></div></header>
+ <main class="content">
+ <section class="page active" id="page-dashboard">
+  <div class="welcome"><div><h1>Elektron ariza qabul qilish</h1><p>Universitet talabalari turar joyidan joy olish uchun elektron ariza yuboring. Ma’lumotlaringizni to‘liq va to‘g‘ri kiriting.</p></div><div class="bigicon">🏢</div></div>
+  <div class="stats">
+   <div class="stat"><div class="stat-ico">📄</div><div><strong id="totalStat">0</strong><span>Jami arizalar</span></div></div>
+   <div class="stat"><div class="stat-ico">⏳</div><div><strong id="pendingStat">0</strong><span>Ko‘rib chiqilmoqda</span></div></div>
+   <div class="stat"><div class="stat-ico">✓</div><div><strong id="approvedStat">0</strong><span>Qabul qilingan</span></div></div>
+   <div class="stat"><div class="stat-ico">✕</div><div><strong id="rejectedStat">0</strong><span>Rad etilgan</span></div></div>
+  </div>
+  <div class="grid">
+   <div class="panel"><div class="panel-head"><div><h2>📝 Ariza shakli</h2><p>Talaba ma’lumotlarini kiriting va arizani yuboring.</p></div><span class="tag">Yangi ariza</span></div>
+    <form id="appForm"><div class="form-grid">
+     <div class="field full"><label>Talabaning ism-familiyasi <em>*</em></label><input name="name" required placeholder="Ism va familiya"></div>
+     <div class="field"><label>Talaba ID raqami <em>*</em></label><input name="studentId" required placeholder="Masalan: 315024"></div>
+     <div class="field"><label>Guruh <em>*</em></label><input name="group" required placeholder="315-guruh"></div>
+     <div class="field"><label>Fakultet <em>*</em></label><select name="faculty" required><option value="">Fakultetni tanlang</option><option>Axborot texnologiyalari</option><option>Iqtisodiyot</option><option>Qishloq xo‘jaligi</option><option>Energetika</option><option>Gumanitar fanlar</option><option>Boshqa</option></select></div>
+     <div class="field"><label>Kurs <em>*</em></label><select name="course" required><option value="">Kursni tanlang</option><option>1-kurs</option><option>2-kurs</option><option>3-kurs</option><option>4-kurs</option><option>5-kurs</option></select></div>
+     <div class="field"><label>Telefon raqami <em>*</em></label><input name="phone" type="tel" required placeholder="+998 90 123 45 67"></div>
+     <div class="field"><label>Ta’lim shakli</label><select name="study"><option>Kunduzgi</option><option>Sirtqi</option><option>Kechki</option></select></div>
+     <div class="field full"><label>Doimiy yashash manzili</label><input name="address" placeholder="Viloyat, tuman, mahalla"></div>
+     <div class="field full"><label>Qo‘shimcha ma’lumot</label><textarea name="note" placeholder="Arizangiz bo‘yicha izoh (ixtiyoriy)"></textarea></div>
+    </div><div class="form-actions"><button class="btn" type="submit">✓ Arizani yuborish</button><button class="btn light" type="reset">Tozalash</button></div><p class="help">* bilan belgilangan maydonlarni to‘ldirish majburiy.</p></form>
+   </div>
+   <div class="panel"><div class="panel-head"><div><h2>📌 Arizalar holati</h2><p>Yuborilgan arizalar bo‘yicha umumiy ma’lumot.</p></div></div><div id="recentBox" class="empty">Hozircha arizalar mavjud emas.</div><div style="margin-top:13px"><button class="btn light" onclick="showPage('applications')">Barcha arizalarni ko‘rish →</button></div></div>
+  </div>
+ </section>
+ <section class="page" id="page-applications">
+  <div class="page-title"><h1>Arizalar ro‘yxati</h1><p>Barcha yuborilgan arizalarni qidiring, holatini o‘zgartiring yoki chop eting.</p></div>
+  <div class="panel"><div class="panel-head"><div><h2>📋 Barcha arizalar</h2><p>Arizalar brauzer xotirasida saqlanadi.</p></div><button class="btn small" onclick="exportCSV()">⬇ Excel/CSV</button></div>
+   <div class="toolbar"><div class="search"><span>⌕</span><input id="searchApp" placeholder="Talaba ismi yoki ID bo‘yicha qidirish..."></div><select id="filterStatus"><option value="">Barcha holatlar</option><option>Ko‘rib chiqilmoqda</option><option>Qabul qilingan</option><option>Rad etilgan</option></select><select id="filterCourse"><option value="">Barcha kurslar</option><option>1-kurs</option><option>2-kurs</option><option>3-kurs</option><option>4-kurs</option><option>5-kurs</option></select></div>
+   <div class="table-wrap"><table><thead><tr><th>№</th><th>TALABA</th><th>ID / GURUH</th><th>FAKULTET</th><th>KURS</th><th>TELEFON</th><th>HOLATI</th><th>AMALLAR</th></tr></thead><tbody id="appRows"></tbody></table></div><div id="noRows" class="empty" style="display:none">Qidiruv bo‘yicha ariza topilmadi.</div>
+  </div>
+ </section>
+ <section class="page" id="page-newapp">
+  <div class="page-title"><h1>Yangi ariza yuborish</h1><p>Yotoqxonaga joylashish uchun arizani to‘ldiring.</p></div><div class="panel" style="max-width:780px"><div class="panel-head"><div><h2>Talaba arizasi</h2><p>Barcha zarur maydonlarni to‘ldiring.</p></div></div><div class="empty">Ariza shakli bosh sahifada joylashgan. Quyidagi tugma orqali unga o‘ting.</div><button class="btn" onclick="showPage('dashboard');document.getElementById('appForm').scrollIntoView({behavior:'smooth'})">Ariza shakliga o‘tish →</button></div>
+ </section>
+ <section class="page" id="page-students">
+  <div class="page-title"><h1>Talabalar</h1><p>Ariza yuborgan talabalar ro‘yxati.</p></div><div class="panel"><div class="toolbar"><div class="search"><span>⌕</span><input id="searchStudents" placeholder="Talaba ismi, ID yoki guruh..."></div></div><div class="table-wrap"><table><thead><tr><th>TALABA</th><th>ID</th><th>GURUH</th><th>FAKULTET</th><th>KURS</th><th>TELEFON</th></tr></thead><tbody id="studentRows"></tbody></table></div></div>
+ </section>
+ <section class="page" id="page-guide">
+  <div class="page-title"><h1>Foydalanish yo‘riqnomasi</h1><p>Elektron ariza tizimidan foydalanish bo‘yicha qisqa qo‘llanma.</p></div><div class="info-cards">
+   <div class="info-card"><div style="font-size:25px">✍️</div><h3>1. Arizani to‘ldiring</h3><p>Ism-familiya, talaba ID, guruh, fakultet, kurs va telefon raqamingizni kiriting.</p></div>
+   <div class="info-card"><div style="font-size:25px">📨</div><h3>2. Arizani yuboring</h3><p>“Arizani yuborish” tugmasini bosing. Arizangiz ro‘yxatga qo‘shiladi.</p></div>
+   <div class="info-card"><div style="font-size:25px">🔎</div><h3>3. Holatni tekshiring</h3><p>Arizalar ro‘yxatidan arizangizni toping va holatini kuzating.</p></div>
+  </div><div class="panel" style="margin-top:16px"><h2 style="font-size:15px">Ariza holatlari nimani anglatadi?</h2><p style="font-size:12px;line-height:2.2"><span class="status s-pending">Ko‘rib chiqilmoqda</span> — ariza hali tekshirilmoqda.<br><span class="status s-approved">Qabul qilingan</span> — ariza ma’qullangan.<br><span class="status s-rejected">Rad etilgan</span> — ariza rad qilingan.</p></div>
+ </section>
+ <section class="page" id="page-settings">
+  <div class="page-title"><h1>Sozlamalar</h1><p>Tizim ma’lumotlari va saqlash sozlamalari.</p></div><div class="panel" style="max-width:700px"><h2 style="font-size:16px">Tizim sozlamalari</h2><div class="settings-row"><div><b>Mahalliy saqlash</b><br><span>Arizalar ushbu brauzerda saqlanadi.</span></div><span class="status s-approved">Faol</span></div><div class="settings-row"><div><b>Arizalar soni</b><br><span>Hozirgi saqlangan arizalar</span></div><b id="settingsCount">0</b></div><div class="settings-row"><div><b>Ma’lumotlarni eksport qilish</b><br><span>Arizalar ro‘yxatini CSV faylga yuklab olish</span></div><button class="btn small light" onclick="exportCSV()">Eksport</button></div><div class="settings-row"><div><b>Demo ma’lumotlarni tozalash</b><br><span>Barcha saqlangan arizalarni o‘chiradi.</span></div><button class="btn small red" onclick="clearAll()">Tozalash</button></div></div>
+ </section>
+ </main><footer>TalabaJoy © 2026 · Elektron talabalar turar joyi ariza tizimi</footer>
+</div></div>
+<div class="overlay" id="editOverlay"><div class="modal"><button class="close" onclick="closeModal()">✕</button><h3>Ariza holatini o‘zgartirish</h3><div class="field"><label>Ariza holati</label><select id="editStatus"><option>Ko‘rib chiqilmoqda</option><option>Qabul qilingan</option><option>Rad etilgan</option></select></div><div class="field" style="margin-top:12px"><label>Izoh (ixtiyoriy)</label><textarea id="editNote"></textarea></div><button class="btn" style="margin-top:15px" id="saveStatus">Saqlash</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='talabajoy_applications_v1';let apps=JSON.parse(localStorage.getItem(KEY)||'[]'),editId=null;
+const $=id=>document.getElementById(id);
+const statuses=['Ko‘rib chiqilmoqda','Qabul qilingan','Rad etilgan'];
+function save(){localStorage.setItem(KEY,JSON.stringify(apps));renderAll()}
+function toast(s){let t=$('toast');t.textContent=s;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
+function statusClass(s){return s==='Qabul qilingan'?'s-approved':s==='Rad etilgan'?'s-rejected':'s-pending'}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+name).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));let b=document.querySelector(`[data-page="${name}"]`);$('crumb').textContent=b?b.textContent.trim():'Bosh sahifa';$('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});if(name==='applications')renderApps();if(name==='students')renderStudents()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+$('hamb').onclick=()=>$('sidebar').classList.toggle('open');
+$('today').textContent=new Date().toLocaleDateString('uz-UZ',{day:'2-digit',month:'long',year:'numeric'});
+$('appForm').addEventListener('submit',e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target).entries());if(apps.some(a=>a.studentId.trim()===d.studentId.trim())){toast('Bu ID raqami bilan ariza avval yuborilgan!');return}let a={...d,id:Date.now(),status:'Ko‘rib chiqilmoqda',created:new Date().toLocaleString('uz-UZ'),adminNote:''};apps.unshift(a);save();e.target.reset();toast('Arizangiz muvaffaqiyatli yuborildi!');});
+function renderStats(){$('totalStat').textContent=apps.length;$('pendingStat').textContent=apps.filter(a=>a.status==='Ko‘rib chiqilmoqda').length;$('approvedStat').textContent=apps.filter(a=>a.status==='Qabul qilingan').length;$('rejectedStat').textContent=apps.filter(a=>a.status==='Rad etilgan').length;$('settingsCount').textContent=apps.length;
+let recent=apps.slice(0,4);$('recentBox').innerHTML=recent.length?recent.map(a=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #edf0f5;padding:11px 0"><div><b style="font-size:12px">${esc(a.name)}</b><span class="subtext">${esc(a.studentId)} · ${esc(a.group)}</span></div><span class="status ${statusClass(a.status)}">${esc(a.status)}</span></div>`).join(''):'<div class="empty">Hozircha arizalar mavjud emas.</div>'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderApps(){let q=$('searchApp').value.toLowerCase(),st=$('filterStatus').value,co=$('filterCourse').value;let arr=apps.filter(a=>(!q||(a.name+' '+a.studentId+' '+a.group).toLowerCase().includes(q))&&(!st||a.status===st)&&(!co||a.course===co));$('appRows').innerHTML=arr.map((a,i)=>`<tr><td>${i+1}</td><td><span class="student">${esc(a.name)}</span><span class="subtext">${esc(a.created)}</span></td><td>${esc(a.studentId)}<span class="subtext">${esc(a.group)}</span></td><td>${esc(a.faculty)}</td><td>${esc(a.course)}</td><td>${esc(a.phone)}</td><td><span class="status ${statusClass(a.status)}">${esc(a.status)}</span></td><td><div class="actions"><button class="iconbtn" title="Holatni o‘zgartirish" onclick="editApp(${a.id})">✎</button><button class="iconbtn" title="Chop etish" onclick="printApp(${a.id})">🖨</button><button class="iconbtn" title="O‘chirish" onclick="deleteApp(${a.id})">🗑</button></div></td></tr>`).join('');$('noRows').style.display=arr.length?'none':'block'}
+function renderStudents(){let q=$('searchStudents').value.toLowerCase();let arr=apps.filter(a=>(a.name+' '+a.studentId+' '+a.group).toLowerCase().includes(q));$('studentRows').innerHTML=arr.map(a=>`<tr><td class="student">${esc(a.name)}</td><td>${esc(a.studentId)}</td><td>${esc(a.group)}</td><td>${esc(a.faculty)}</td><td>${esc(a.course)}</td><td>${esc(a.phone)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Talabalar topilmadi.</td></tr>'}
+$('searchApp').addEventListener('input',renderApps);$('filterStatus').addEventListener('change',renderApps);$('filterCourse').addEventListener('change',renderApps);$('searchStudents').addEventListener('input',renderStudents);
+function editApp(id){let a=apps.find(x=>x.id===id);editId=id;$('editStatus').value=a.status;$('editNote').value=a.adminNote||'';$('editOverlay').classList.add('show')}
+function closeModal(){$('editOverlay').classList.remove('show')}
+$('saveStatus').onclick=()=>{let a=apps.find(x=>x.id===editId);if(a){a.status=$('editStatus').value;a.adminNote=$('editNote').value;save();closeModal();toast('Ariza holati yangilandi')}}
+$('editOverlay').addEventListener('click',e=>{if(e.target===$('editOverlay'))closeModal()});
+function deleteApp(id){if(!confirm('Ushbu arizani o‘chirishni xohlaysizmi?'))return;apps=apps.filter(a=>a.id!==id);save();toast('Ariza o‘chirildi')}
+function printApp(id){let a=apps.find(x=>x.id===id);let w=window.open('','_blank');if(!w){toast('Chop etish oynasi bloklandi. Brauzer ruxsatini tekshiring.');return}w.document.write(`<html lang="uz"><meta charset="utf-8"><title>Ariza</title><body style="font:15px Arial;padding:35px;max-width:700px;margin:auto"><h2>Talabalar turar joyi uchun elektron ariza</h2><hr>${[['Ism-familiya',a.name],['Talaba ID',a.studentId],['Guruh',a.group],['Fakultet',a.faculty],['Kurs',a.course],['Telefon',a.phone],['Ta’lim shakli',a.study],['Manzil',a.address],['Izoh',a.note],['Ariza sanasi',a.created],['Holati',a.status]].map(x=>`<p><b>${esc(x[0])}:</b> ${esc(x[1]||'—')}</p>`).join('')}<br><p>Talaba imzosi: __________________</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+function exportCSV(){if(!apps.length){toast('Eksport qilish uchun arizalar yo‘q');return}let cols=['name','studentId','group','faculty','course','phone','study','address','status','created','note'];let rows=[['Ism-familiya','Talaba ID','Guruh','Fakultet','Kurs','Telefon','Ta’lim shakli','Manzil','Holati','Sana','Izoh'],...apps.map(a=>cols.map(k=>a[k]||''))];let csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='talabajoy_arizalar.csv';link.click();URL.revokeObjectURL(url);toast('CSV fayl yuklab olindi')}
+function clearAll(){if(!confirm('Barcha arizalar butunlay o‘chirilsinmi?'))return;apps=[];save();toast('Barcha arizalar tozalandi')}
+function renderAll(){renderStats();renderApps();renderStudents()}
+renderAll();
+</script>
+</body>
+</html>
